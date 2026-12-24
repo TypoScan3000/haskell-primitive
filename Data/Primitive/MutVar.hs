@@ -115,7 +115,7 @@ mutVarToIORef :: MutVar RealWorld a -> IORef a
 {-# INLINE mutVarToIORef #-}
 mutVarToIORef (MutVar mv#) = IORef (STRef mv#)
 
--- | Convert 'MutVar' to 'IORef'
+-- | Convert 'IORef' to 'MutVar'
 mutVarFromIORef :: IORef a -> MutVar RealWorld a
 {-# INLINE mutVarFromIORef #-}
 mutVarFromIORef (IORef (STRef mv#)) = MutVar mv#
@@ -125,7 +125,7 @@ mutVarToSTRef :: MutVar s a -> STRef s a
 {-# INLINE mutVarToSTRef #-}
 mutVarToSTRef (MutVar mv#) = STRef mv#
 
--- | Convert 'MutVar' to 'STRef'
+-- | Convert 'STRef' to 'MutVar'
 mutVarFromSTRef :: STRef s a -> MutVar s a
 {-# INLINE mutVarFromSTRef #-}
 mutVarFromSTRef (STRef mv#) = MutVar mv#

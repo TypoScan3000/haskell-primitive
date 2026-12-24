@@ -100,7 +100,7 @@ primVarContents :: PrimVar s a -> Ptr a
 primVarContents (PrimVar m) = castPtr $ mutablePrimArrayContents m
 {-# INLINE primVarContents #-}
 
--- | Convert a 'PrimVar' to a one-elment 'MutablePrimArray'.
+-- | Convert a 'PrimVar' to a one-element 'MutablePrimArray'.
 primVarToMutablePrimArray :: PrimVar s a -> MutablePrimArray s a
 primVarToMutablePrimArray (PrimVar m) = m
 {-# INLINE primVarToMutablePrimArray #-}

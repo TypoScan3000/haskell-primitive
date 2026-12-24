@@ -16,8 +16,8 @@ import GHC.Exts (fromList)
 
 -- This takes the cross product of the argument with itself
 -- and compares each pair of combined ByteArrays. In other words,
--- it compare every ByteArray to every other ByteArray (including
--- itself). This is does efficiently and should not allocate
+-- it compares every ByteArray to every other ByteArray (including
+-- itself). This is done efficiently and should not allocate
 -- any memory.
 benchmark :: Array ByteArray -> Int
 benchmark !uarr = outer 0
@@ -41,8 +41,8 @@ benchmark !uarr = outer 0
           else v
      in go v0 0
 
--- This is an array of all byte arrays consistent of the bytes 0 and 1
--- bewteen length 0 and 7 inclusive:
+-- This is an array of all byte arrays consisting of the bytes 0 and 1
+-- between length 0 and 7 inclusive:
 --
 -- []
 -- [0]
@@ -68,8 +68,8 @@ argumentSmall = runST $ do
   unsafeFreezeArray marr
 
 
--- This is an array of all byte arrays consistent of the bytes 0 and 1
--- bewteen length 0 and 7 inclusive. However, they are all padded on the
+-- This is an array of all byte arrays consisting of the bytes 0 and 1
+-- between length 0 and 7 inclusive. However, they are all padded on the
 -- left by the same 256 bytes. Comparing any two of them will require
 -- walking and comparing the first 256 bytes.
 argumentMedium :: Array ByteArray

@@ -66,7 +66,7 @@ setOfIntegers1024 :: Set Integer
 setOfIntegers1024 = Set.fromList [1..1024]
 
 -- The performance of this is used to confirm whether or not arrayFromListN is
--- actining as a good consumer for list fusion.
+-- acting as a good consumer for list fusion.
 arrayFromSet :: Set Integer -> Array Integer
 {-# noinline arrayFromSet #-}
 arrayFromSet s = arrayFromListN (Set.size s) (Set.toList s)
